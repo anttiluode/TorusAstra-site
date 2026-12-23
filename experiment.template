@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITLE · TorusAstra</title>
+<style>
+*{box-sizing:border-box}body{background:#07141f;color:#f1f7ff;max-width:1000px;padding:clamp(14px,4vw,48px);margin:auto;font:17px/1.55 system-ui}a,b,output{color:#71e6ce}nav,footer,.row,label{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{justify-content:space-between;font-size:15px}h1{font-size:clamp(30px,7vw,72px);line-height:1.04;letter-spacing:-.06em;margin:40px 0 16px}h2{font-size:clamp(21px,4vw,30px);letter-spacing:-.04em;margin:28px 0 8px}article{border:1px solid #264356;border-radius:16px;background:#102131;padding:clamp(12px,2.4vw,26px);margin:18px 0}article h2{margin-top:0}p{color:#c3d4e4;max-width:76ch}small{color:#a7bfd1;font:14px/1.5 monospace}select{font:inherit;background:#18364b;border:1px solid #43637d;border-radius:6px;color:white;padding:6px;max-width:100%}svg{display:block;width:100%;margin:16px 0}input{flex:1;min-width:80px;accent-color:#71e6ce}strong{font:clamp(21px,3vw,30px) monospace;display:block}footer{margin-top:30px;border-top:1px solid #28465c;padding-top:22px;font-size:15px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:15px;margin-top:16px;font-size:15px}.stats div{min-width:0}table{width:100%;border-collapse:collapse;font:15px/1.5 monospace}td,th{text-align:right;border-bottom:1px solid #28465c;padding:7px 2px}td:first-child,th:first-child{text-align:left}th{color:#aec6da}summary{cursor:pointer;color:#71e6ce}#route{color:#ffcb86} @media(max-width:550px){table{font-size:12px}body{font-size:16px}.stats{grid-template-columns:1fr 1fr}.row{gap:8px}}
+</style>
+<nav><a href="../">← TorusAstra</a><div class="row"><a href="../lockchainastra/">LockChain</a><a href="../relativityastra/">Relativity</a></div></nav>
+<h1>TITLE</h1>
+<script>
+const data=DATA_HERE;
+const $=s=>document.querySelector(s),mint='#71e6ce',gold='#ffcb86',blue='#bcb4ff';
+const stats=(el,items)=>$(el).innerHTML=items.map(([name,value,c])=>'<div style="color:'+c+'">'+name+'<strong>'+value+'</strong></div>').join('');
+</script>
+CONTENT
+<footer>LINKS<a href="https://github.com/anttiluode/TorusAstra-site/tree/main/FOLDER">Methods and source ↗</a></footer>
+</html>

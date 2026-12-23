@@ -31,3 +31,17 @@ A charged wave packet disperses faster under its own electric repulsion. A secon
 [Explore eight winding maps](https://anttiluode.github.io/TorusAstra-site/primedoodleastra/) · [Methods and reproducible results](primedoodleastra/README.md)
 
 Compare torus links, arithmetic, ideal frequencies, resonances and wave modulation. A prime flag failed to improve held-out growth predictions for either noise seed. Three apparently quiet waves crossed the contrast threshold on finer grids.
+
+## RelativityAstra
+
+[Explore the two-lobe crossing and moving rings](https://anttiluode.github.io/TorusAstra-site/relativityastra/) · [Methods](relativityastra/README.md)
+
+A common time and space coefficient preserves Lorentz symmetry in the continuum. The tracked growing mode disappears at stronger coupling even with this change. A separate axial boost checks motion and clock rate.
+
+## LockChainAstra
+
+[Explore field peaks and clock chains](https://anttiluode.github.io/TorusAstra-site/lockchainastra/) · [Methods](lockchainastra/README.md)
+
+A free field failed to form a lasting second peak in the sampled window. Directed clock maps do form multiplicative ratios when links are supplied. The arithmetic predictions did not improve consistently across seeds.
+
+Run `python build_experiments.py` from the repository root to regenerate these two self-contained pages from the CSV files. Each experiment folder includes its own reproduction instructions.

@@ -1,0 +1,64 @@
+<p>Can a ring resist pinching without a preferred rest frame? Compare a model that changes only spatial gradients with one that changes time and space together. Both start from their own stationary rings at charge 1200 and winding one.</p>
+<article>
+<h2>When does the two-lobe distortion stop growing?</h2>
+<label>Grid spacing <select id="h"><option>0.15</option><option>0.2</option><option>0.25</option><option>0.4</option></select></label>
+<p class="row"><span style="color:#ffcb86">● Space only</span><span style="color:#71e6ce">◆ Time and space</span></p>
+<small>Growth rate · even m = 2 mode</small>
+<svg id="chart" viewBox="0 0 680 295" role="img" aria-label="Growth rate falls to zero at different lens settings"></svg>
+<label>Lens strength T <input id="t" type="range" min="0" max="7" value="3"><output></output></label>
+<div id="rates" class="stats"></div>
+<p id="bounds"></p>
+<small>Lines connect sampled points. Zero means no exponential growth in the tracked eigenvalue pair. Other disturbances can still grow.</small>
+</article>
+<p>The crossing moves when we refine the grid. At spacing 0.15, the common coefficient suppresses this instability between T = 0.0475 and 0.05. The spatial model crosses earlier, between 0.035 and 0.0375. Neither interval is a continuum limit.</p>
+<article>
+<h2>Give the ring a push</h2>
+<p>Initialize all three models with the same Lorentz boost at speed 0.45. Compare the measured charge centers with the dashed target. The two lensed cases use T = 0.1.</p>
+<label>Grid spacing <select id="bh"><option>0.2</option><option>0.25</option><option>0.4</option></select></label>
+<svg id="moving" viewBox="0 0 640 210" role="img" aria-label="Charge centers along the symmetry axis"></svg>
+<label>Time <input type="range" id="time" min="0" max="24" value="24"><output id="clock"></output></label>
+<div id="results"></div>
+<p><small>Speed and clock rate are averages since launch. Width is relative to the rest profile. The last column is (E² − P²) / E₀².</small></p>
+<div id="outer"></div>
+</article>
+<h2>What changed?</h2>
+<p>Multiplying both kinetic terms by the same function restores Lorentz symmetry in the continuum model. It removes the original reduction in local wave speed. The two-lobe instability still switches off in the calculation. That gives us a reason to look beyond simple wave slowing for the mechanism.</p>
+<p>The moving calculation enforces axial symmetry, so it cannot test sideways breakup. The eigenvalue test addresses a separate, small perturbation of a resting ring. A full moving 3D test remains open.</p>
+<script>
+function growth(){
+ const rows=[...data.sweep,...data.fine].filter(r=>+r.h===+$('#h').value);
+ const series=['space','both'].map(model=>rows.filter(r=>r.model===model||r.model==='plain'));
+ const j=+$('#t').value,here=series[0][j];
+ const x=t=>82+5650*t,y=v=>246-8450*v;
+ let s='<g fill="#bcd1de" font-size="17">';
+ for(let i=0;i<=5;i++){const a=i*.005;s+='<path stroke="#304958" d="M82 '+y(a)+'H647"/><text x="10" y="'+(y(a)+5)+'">'+a.toFixed(3)+'</text><text x="'+(x(i*.02)-16)+'" y="278">'+(i*.02).toFixed(2)+'</text>'}
+ s+='<path stroke="#adc4dd" stroke-dasharray="4 5" d="M'+x(here.T)+' 24V246"/>';
+ const items=[],ranges=[];
+ series.forEach((list,k)=>{
+ const c=[gold,mint][k],name=['Space only','Time and space'][k];
+ s+='<polyline stroke="'+c+'" stroke-width="2.5" fill="none" points="'+list.map(r=>x(r.T)+','+y(r.growth)).join(' ')+'"/>';
+ list.forEach((r,i)=>{s+='<g transform="translate('+x(r.T)+' '+y(r.growth)+')" fill="'+c+'">'+(k?'<path d="M0 -5L5 0L0 5L-5 0Z"/>':'<circle r="4"/>')+(i===j?'<circle fill="none" stroke="white" r="8"/>':'')+'</g>'});
+ items.push([name,(+list[j].growth).toFixed(5),c]);
+ const z=list.findIndex(r=>+r.growth<1e-8);
+ ranges.push(name+' '+list[z-1].T+'–'+list[z].T);
+ });
+ $('#chart').innerHTML=s+'</g>';stats('#rates',items);$('output').value=here.T;$('#bounds').textContent='Crossing intervals · '+ranges.join('  /  ');
+}
+function move(){
+ const j=+$('#time').value;
+ const labels=['Plain','Space only','Both'],colors=[blue,gold,mint];
+ const x=a=>160+39*a;
+ let s='<g font-size="18"><path stroke="#e0eaf4" stroke-dasharray="4 4" d="M'+x(.45*j)+' 5V176"/>';
+ let table='<table><tr><th>Model</th><th>Speed</th><th>Clock</th><th>Width</th><th>Mass²</th></tr><tr><td>Target</td><td>0.450</td><td>0.893</td><td>0.893</td><td>1.000</td></tr>';
+ const outer=[];
+ ['plain','space','both'].forEach((model,i)=>{
+ const r=data.boost.filter(v=>v.model===model&&+v.h===+$('#bh').value)[j],y=33+60*i;
+ s+='<path stroke="#446071" d="M160 '+y+'H610"/><text fill="'+colors[i]+'" x="4" y="'+(y+6)+'">'+labels[i]+'</text><circle fill="'+colors[i]+'" cx="'+x(r.center)+'" cy="'+y+'" r="9"/>';
+ table+='<tr><td style="color:'+colors[i]+'">'+labels[i]+'</td>'+[j?r.center/j:null,j?r.phase/(j*r.omega):null,+r.width_ratio,r.E_over_E0**2-r.P_over_E0**2].map(a=>'<td>'+(a===null?'—':a.toFixed(3))+'</td>').join('')+'</tr>';
+ outer.push(labels[i]+' '+(100*r.outer_energy_fraction).toFixed(4)+'%');
+ });
+ for(let i=0;i<=10;i+=2)s+='<text x="'+(x(i)-5)+'" y="203" fill="#bcd1ee">'+i+'</text>';
+ $('#moving').innerHTML=s+'</g>';$('#results').innerHTML=table+'</table>';$('#clock').value=j;$('#outer').textContent='Energy farther than 9 axial units from center · '+outer.join(' / ')+'. This includes tails and is only a radiation proxy.';
+}
+$('#h').onchange=$('#t').oninput=growth;$('#bh').onchange=$('#time').oninput=move;growth();move();
+</script>

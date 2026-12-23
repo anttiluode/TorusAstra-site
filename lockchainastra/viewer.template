@@ -1,0 +1,62 @@
+<p>If one clock takes two ticks of its parent to turn, and another takes three of its ticks, the last clock turns every six original ticks. Can the field build such a chain on its own?</p>
+<article>
+<h2>One free core</h2>
+<label>Lens strength <select id="lens"><option>0</option><option selected>0.1</option><option>0.5</option></select></label>
+<div class="stats" id="field"></div>
+<p>Each run began with one rotating core and noisy surroundings. We looked for separate density peaks every two time units. No run showed a second qualifying peak during times 160–320. That leaves no pair of late clocks to test for phase locking.</p>
+<small>Three starting frequencies · two noise levels · two noise seeds plus one finer-grid repeat. The detector can miss weak or overlapping objects.</small>
+</article>
+<h2>What if we supply the links?</h2>
+<p>Here we switch to two directed phase maps. Each child advances once per parent event. We draw the natural rates continuously, then look for near-repeating phases. Multiplication comes from how we connected the clocks.</p>
+<article>
+<div class="row"><label>Coupling <select id="k"><option>0</option><option>0.65</option><option selected>0.95</option></select></label><label>Seed <select id="seed"><option>11</option><option>37</option></select></label></div>
+<div class="stats" id="summary"></div>
+<p class="row"><span style="color:#71e6ce">■ One link</span><span style="color:#ffcb86">■ Two links</span><span style="color:#bcb4ff">● Independent prediction for two</span></p>
+<small>Counts for total period ratios 2–12 · square-root scale</small>
+<svg viewBox="0 0 660 268" role="img" aria-label="Direct and chained clock counts by total period ratio"></svg>
+<label>Period ratio N <input type="range" id="num" min="2" max="144" value="6"><output></output></label>
+<div class="row"><button id="five">5</button><button id="six">6</button><button id="twelve">12</button><button id="thirty">30</button></div>
+<h2 id="route"></h2>
+<p id="paths"></p>
+<div id="details" class="stats"></div>
+<p id="survival"></p>
+<small>We detect factors 2–12 only. For N above 12 a direct lock is outside this search. Every two-link product is composite by construction. The uncoupled run shows accidental matches.</small>
+</article>
+<h2>Does counting routes help?</h2>
+<p>For direct locks, adding the number of ordered factorizations improved abundance predictions for seed 11 and worsened them for seed 37. Counting prime factors worsened predictions of the post-kick retention window for both seeds. The test only covers eleven ratios and does not establish a general law.</p>
+<p>Near-recurrence can be temporary. After detection we nudged each clock, then tested the phase for another 512 parent events per link. Surviving that window is a lower bound on persistence. The two links use different parent periods.</p>
+<style>button{cursor:pointer;background:#19374d;color:white;border:1px solid #43637d;padding:5px 16px;border-radius:6px;margin-top:12px}</style>
+<script>
+function field(){
+ const a=data.field_summary.filter(r=>+r.T===+$('#lens').value);
+ stats('#field',[['Runs including repeats',a.length,blue],['One peak throughout late window',a.filter(r=>+r.late_min===1).length,mint],['Two or more late peaks',a.filter(r=>+r.late_max>1).length,gold]]);
+}
+function count(){
+ const match=r=>+r.K===+$('#k').value&&+r.seed===+$('#seed').value;
+ const a=data.counts.filter(match),n=+$('#num').value,r=a[n-2];
+ const sum=k=>a.reduce((s,v)=>s+Number(v[k]),0);
+ stats('#summary',[['Chains tested','16,000',blue],['Two-link candidates',sum('chain'),gold],['Retained after kick',sum('retained'),mint]]);
+ const y=v=>230-4.9*Math.sqrt(v);
+ let s='<g font-size="16" fill="#bcd1df">';
+ for(const v of [0,100,400,900,1600])s+='<text x="2" y="'+(y(v)+5)+'">'+v+'</text><path d="M56 '+y(v)+'H650" stroke="#304958"/>';
+ a.slice(0,11).forEach((q,i)=>{
+ const x=83+53*i;
+ if(+q.N===n)s+='<rect x="'+(x-23)+'" y="4" width="46" height="260" fill="#ffffff0e"/>';
+ s+='<text x="'+(x-7)+'" y="256">'+q.N+'</text>';
+ ['direct','chain'].forEach((key,j)=>s+='<rect x="'+(x-16+j*17)+'" y="'+y(q[key])+'" width="15" height="'+(230-y(q[key]))+'" fill="'+[mint,gold][j]+'"/>');
+ s+='<circle fill="'+blue+'" cx="'+(x+8)+'" cy="'+y(q.expected)+'" r="4"/>';
+ });
+ $('svg').innerHTML=s+'</g>';$('output').value=n;
+ $('#route').textContent=n+(+r.prime?' · prime':' · composite');
+ let routes=[];
+ for(let i=2;i<=12;i++)if(n%i===0&&n/i>=2&&n/i<=12){
+ const q=data.routes.find(v=>match(v)&&+v.first===i&&+v.second===n/i);
+ routes.push(i+' × '+n/i+' ('+(q?q.count:0)+' observed)');
+ }
+ $('#paths').textContent=routes.length?routes.join('  ·  '):'No two-link route in the tested range.';
+ stats('#details',[['Direct candidates',n<=12?r.direct:'—',mint],['Chain candidates',r.chain,gold],['Expected chains',(+r.expected).toFixed(1),blue],['All ordered factorizations',r.H,mint]]);
+ $('#survival').textContent=r.retained+' of '+r.chain+' chains retained phase after the kick.'+(n<=12?' Direct retention was '+r.direct_retained+' of '+r.direct+'.':'');
+}
+$('#lens').onchange=field;$('#seed').onchange=$('#k').onchange=$('#num').oninput=count;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#num').value=b.textContent;count()});field();count();
+</script>
