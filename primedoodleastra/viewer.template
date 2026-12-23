@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrimeDoodleAstra · TorusAstra</title>
+<style>
+*{box-sizing:border-box}body{background:#07131f;color:#f5f7fd;font:16px/1.55 system-ui;max-width:1120px;padding:clamp(12px,4vw,48px);margin:auto}nav,label,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}a,output{color:#74e9cf}nav{justify-content:space-between}small,.tag{font:13px monospace;color:#90b3cc}h1{font-size:clamp(31px,6.6vw,72px);letter-spacing:-.06em;line-height:1.04;margin:38px 0 16px}h1 span,b{color:#74e9cf}p{color:#c2d2e0;max-width:76ch}main{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:26px 0}article{padding:clamp(12px,2vw,24px);background:#0d2031;border:1px solid #253e53;border-radius:16px;min-width:0}button,select{cursor:pointer;background:#142e44;color:#eff8ff;border:1px solid #406078;padding:8px;border-radius:7px;font:inherit;max-width:100%}button:hover,select:hover{border-color:white}#grid{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:15px 0;font:clamp(9px,1.22vw,14px) monospace}#grid button{aspect-ratio:1;padding:0;border:0;border-radius:4px}#grid span{align-self:center;text-align:center;color:#97b5cf}#grid button[aria-pressed=true]{outline:2px solid white;outline-offset:1px;z-index:1}#grid button:hover{outline:2px solid #ffe39d}#legend{display:block;color:#ffda90}canvas{width:100%;display:block}h2{letter-spacing:-.035em;margin:8px 0}dl{margin:0}dl div{display:flex;justify-content:space-between;border-top:1px solid #294356;padding:7px 0}dd{margin:0;font:16px monospace;color:#ffda90}summary{cursor:pointer;color:#74e9cf}footer{margin-top:24px;border-top:1px solid #294356;padding:18px 0}#note{min-height:3em;font-size:14px}input{accent-color:#74e9cf;flex:1;min-width:60px}@media(max-width:750px){main{grid-template-columns:1fr}#grid{gap:2px;font-size:clamp(9px,2.7vw,15px)}}
+</style>
+<nav><a href="../">← TorusAstra</a><small>04 / WINDING ATLAS</small></nav>
+<h1>Prime<span>Doodle</span>Astra</h1>
+<p>Do waves with prime-number labels hold together longer? Explore 78 pairs of windings. The same pair can describe a curve on a doughnut and a wave on a periodic square. Only the square carries the simulated wave.</p>
+<main><article>
+<label>Map <select id="mode" aria-label="Map"></select></label>
+<p id="note"></p>
+<small>m runs down · n runs across</small>
+<div id="grid"></div>
+<small id="legend"></small>
+<p>Choose a square to trace its winding. Mirrored cells share a run.</p>
+<div class="row"><button id="prime">Try (2, 3)</button><button id="composite">Try (1, 3)</button><button id="edge">Try (8, 8)</button></div>
+</article><article>
+<small>TORUS LINK / GEOMETRY ONLY</small>
+<h2 id="heading"></h2>
+<canvas width="840" height="510" aria-label="Projected torus link"></canvas>
+<label><small>View angle</small><input type="range" min="0" max="360" value="28" aria-label="View angle"></label>
+<p id="description"></p><dl></dl>
+</article></main>
+<h2>The strongest pattern came from the grid</h2>
+<p>On the 32 × 32 lattice, 15 of 78 waves stayed below 10% density contrast through time 80. All 15 had both winding numbers at least eight. We repeated three of these cases on finer grids. At 128 × 128, (8, 8), (10, 11) and (12, 12) all crossed at time 61. The linear maps show why. The 32 × 32 lattice suppresses the instability in that corner.</p>
+<p>A prime sum of squares always gives one link component here, but many composite sums do too. Adding the prime flag made predictions of measured growth slightly worse for both noise seeds.</p>
+<details><summary>How to read this experiment</summary>
+<p>Each simulation starts with a plane wave and 0.3% amplitude noise. A focusing nonlinear Schrödinger equation evolves on a periodic square. Growth measures the slope of log density contrast over times 10–35. The time map records the first sample reaching 10% contrast. Neither measure establishes fragmentation or particle lifetime.</p>
+<p>Linear maps show the fastest predicted instability on each lattice. The resonance count uses ideal continuum dispersion. It counts unordered nonzero perpendicular integer vectors summing to the selected pair. No prime label enters the dynamics. These are classical waves, with no atomic energy predictions.</p></details>
+<footer class="row"><a href="map.csv">Map data</a><a href="traces.csv">All traces</a><a href="refinement.csv">Grid checks</a><a href="https://github.com/anttiluode/TorusAstra-site/tree/main/primedoodleastra">Methods &amp; source</a></footer>
+<script>
+const data=DATA_HERE;
+const $=s=>document.querySelector(s),tau=2*Math.PI;
+let m=2,n=3;
+const maps=[
+['Prime pattern','Each cell shows m² + n². Gold marks prime sums.','Gold · prime     Blue · composite',r=>r.prime,r=>r.shell],
+['Link components','The greatest common divisor counts disjoint curves in the torus link.','1 to 12 components',r=>(r.loops-1)/11,r=>r.loops],
+['Spectrum','Ideal flat square with side 2π. Values are angular frequencies for unit wave speed.','√(m² + n²) · 1.4 to 17.0',r=>Math.sqrt(r.shell/288),r=>Math.sqrt(r.shell).toFixed(1)],
+['Resonance channels','Continuum scattering with one zero mode. More partners need not mean faster growth.','Unordered channels · 1 to '+Math.max(...data.map(r=>r.channels)),r=>r.channels/Math.max(...data.map(q=>q.channels)),r=>r.channels],
+['Measured growth','Log density contrast slope per time unit, multiplied by 1000. Seed 17.','Darker · slower     Gold · faster',r=>r.rate/.064,r=>Math.round(r.rate*1000)],
+['Time to 10% contrast','First sampled crossing. A dash means the wave stayed below threshold through time 80.','Simulation time · dark cells with a dash are censored',r=>r.time?(r.time-45)/36:0,r=>r.time??'–'],
+...['linear','fine'].map((k,i)=>['Linear growth · '+(i?'128²':'32²'),'Fastest linear rate × 1000. Both grids cover the same area. Compare the lower right corner.','Same scale on both grids · 0 to 95',r=>r[k]/.095,r=>Math.round(r[k]*1000)])];
+maps.forEach(a=>$('#mode').add(new Option(a[0])));
+function get(i,j){return data.find(r=>r.m===Math.min(i,j)&&r.n===Math.max(i,j))}
+function draw(){
+ const ctx=$('canvas').getContext('2d'),d=get(m,n).loops,angle=+$('input').value*tau/360,lines=[];
+ ctx.clearRect(0,0,840,510);
+ for(let j=0;j<d;j++){
+ let prev;
+ for(let i=0;i<=1800;i++){
+ const a=tau*m/d*i/1800+angle,b=tau*n/d*i/1800+tau*j/m;
+ const x=(235+87*Math.cos(b))*Math.cos(a),y=(235+87*Math.cos(b))*Math.sin(a),z=87*Math.sin(b);
+ const p=[420+x,255+.56*y-.83*z,.83*y+.56*z];
+ if(prev)lines.push([prev,p,j]);prev=p;
+ }}
+ ctx.lineCap='round';lines.sort((a,b)=>a[1][2]-b[1][2]);
+ for(const [a,b,j] of lines){
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle='hsl('+((165+j*137)%360)+' 74% '+(58+b[2]*.075)+'%)';ctx.lineWidth=7;ctx.stroke();
+ }}
+function select(i,j){
+ m=i;n=j;const r=get(m,n);
+ document.querySelectorAll('#grid button').forEach(b=>b.setAttribute('aria-pressed',b.id==='p'+m+'_'+n));
+ $('#heading').textContent='('+m+', '+n+') · '+r.loops+(r.loops===1?' component':' components');
+ $('#description').textContent=m+'² + '+n+'² = '+r.shell+' · '+(r.prime?'prime':'composite')+'. Each curve makes '+m/r.loops+' turns around the hole and '+n/r.loops+' around the tube.';
+ $('dl').innerHTML=[['Channels',r.channels],['Growth · seed 17',r.rate.toFixed(5)],['Growth · seed 71',r.repeat.toFixed(5)],['10% contrast · seed 17',r.time??'> 80'],['Linear · 32²',r.linear.toFixed(5)],['Linear · 128²',r.fine.toFixed(5)]].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
+ draw();
+}
+function render(){
+ const [,note,legend,color,value]=maps[$('#mode').selectedIndex];$('#note').textContent=note;$('#legend').textContent=legend;$('#grid').replaceChildren();
+ for(let i=0;i<=12;i++)for(let j=0;j<=12;j++){
+ const b=document.createElement(i*j?'button':'span');$('#grid').append(b);
+ if(!i||!j){b.textContent=i||j||'';continue}
+ const r=get(i,j),v=Math.min(1,Math.max(0,color(r)));
+ b.style.background='rgb('+[25+223*v*v,53+161*v,78+65*v]+')';b.style.color=v>.48?'#081520':'white';b.textContent=value(r);b.id='p'+i+'_'+j;b.title='('+i+', '+j+') · '+value(r);b.setAttribute('aria-label',b.title);b.onclick=()=>select(i,j);
+ }select(m,n)
+}
+$('#mode').onchange=render;$('input').oninput=draw;$('#prime').onclick=()=>select(2,3);$('#composite').onclick=()=>select(1,3);$('#edge').onclick=()=>select(8,8);render();
+</script></html>

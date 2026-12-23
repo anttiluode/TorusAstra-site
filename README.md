@@ -25,3 +25,9 @@ A one-dimensional standing wave confines a kicked packet in a classical two-fiel
 [Compare the five radial runs](https://anttiluode.github.io/TorusAstra-site/gaugeastra/) · [Equations and controls](gaugeastra/README.md)
 
 A charged wave packet disperses faster under its own electric repulsion. A second, explicitly attractive scalar field slows spreading. The viewer compares retained fraction and mean radius.
+
+## PrimeDoodleAstra
+
+[Explore eight winding maps](https://anttiluode.github.io/TorusAstra-site/primedoodleastra/) · [Methods and reproducible results](primedoodleastra/README.md)
+
+Compare torus links, arithmetic, ideal frequencies, resonances and wave modulation. A prime flag failed to improve held-out growth predictions for either noise seed. Three apparently quiet waves crossed the contrast threshold on finer grids.
