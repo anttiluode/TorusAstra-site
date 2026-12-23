@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClockGrid · TorusAstra</title>
+<style>body{background:#081724;color:#ecf4ff;max-width:900px;margin:auto;padding:4vw;font:17px/1.6 system-ui}h1{font-size:clamp(36px,7vw,72px);letter-spacing:-.05em;margin:0}p{color:#bfd2df}input,img,svg{width:100%}input{accent-color:#5be7ce}output,a{color:#5be7ce}select{font:inherit;color:white;background:#193046;padding:6px;border-radius:6px}</style>
+<h1>ClockGrid</h1>
+<p>Can a wave hold another wave in place? Scrub time to compare the measured centers of two identical packets kicked to the right at speed 0.1. The vertical marks show the starting positions of the standing wave’s nodes, eight units apart.</p>
+<svg viewBox="0 0 640 164" role="img" aria-label="Measured packet centers with and without a standing wave">
+<path stroke="#527087" stroke-dasharray="4 5" d="M80 0v160M240 0v160M400 0v160M560 0v160"/>
+<g fill="#bfd2df" font-size="15"><text x="8" y="23">Standing wave</text><text x="8" y="92">No background</text><text x="75" y="158">−8</text><text x="235" y="158">0</text><text x="395" y="158">8</text><text x="550" y="158">16</text></g>
+<circle id="a" cy="48" r="11" fill="#5be7ce"/><circle id="b" cy="115" r="11" fill="#ffbd72"/></svg>
+<input type="range" min="0" max="640" value="320" aria-label="Time" id="slider">
+<output id="out"></output>
+<p>The standing wave keeps the packet oscillating close to its initial node. Even a clock that cannot feel the packet produces confinement. We supplied the initial pattern and chose an interaction that favors the nodes.</p>
+<img src="clockgrid.png" alt="Moving the node reverses the pull. Removing feedback leaves similar motion.">
+<p>This is a one-dimensional classical model in simulation units. The dots show centers, not field shapes. The uniform clock test starts from rest. The two kick tests start in motion.</p>
+<a href="README.md">Method</a> · <a href="tracks.csv">All runs</a>
+<script>
+const data=TRACKS_HERE;
+const slider=document.getElementById('slider');
+slider.oninput=()=>{
+ const i=+slider.value,x=data.kick[i],y=data['bare kick'][i];
+ document.getElementById('a').setAttribute('cx',240+20*x);
+ document.getElementById('b').setAttribute('cx',240+20*y);
+ document.getElementById('out').textContent='Time '+i/4+'  ·  Standing wave '+x.toFixed(2)+'  ·  No background '+y.toFixed(2);
+};slider.oninput();
+</script></html>

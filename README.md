@@ -13,3 +13,9 @@ For each fixed charge Q we minimize the cylindrical field energy for profile f. 
 This smooth family of trial motions has no radiation, breakup or selection of final states. Its small-amplitude angular rate near 1 differs substantially from the 0.16 radius oscillation measured in the original 3D runs. This comparison cannot determine whether freely evolving rings select preferred actions or establish a physical Planck constant.
 
 To reproduce the CSV, install NumPy and SciPy, change into actionastra and run `python run.py`. Serve the site root with `python -m http.server` and open /actionastra/ on that server.
+
+## ClockGrid
+
+[Open the local ClockGrid viewer](clockgrid/index.html) · [Experiment notes](clockgrid/README.md)
+
+A one-dimensional standing wave confines a kicked packet in a classical two-field toy model. The initial node pattern is imposed. The experiment compares reciprocal feedback, one-way coupling and no background.
