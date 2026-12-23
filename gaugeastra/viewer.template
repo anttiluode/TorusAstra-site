@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaugeAstra · TorusAstra</title>
+<style>
+body{background:#081420;color:#eff8ff;font:17px/1.55 system-ui;max-width:880px;margin:auto;padding:4vw}a,output{color:#70edda}nav,header,label{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.06em;margin:28px 0 0}p{color:#bfd2df;max-width:75ch}article{padding:3%;background:#102131;border:1px solid #264155;border-radius:16px}select{font:inherit;background:#18364b;color:white;padding:6px;border-radius:6px;max-width:100%}svg{width:100%}input{flex:1;min-width:80px;accent-color:#70edda}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}strong{display:block;font:24px monospace}small{color:#adc3d6}
+</style>
+<nav><a href="../">← TorusAstra</a><a href="../clockgrid/">ClockGrid</a><a href="../actionastra/">ActionAstra</a></nav>
+<h1>GaugeAstra</h1>
+<p>Can a charged wave hold itself together? Start with the same spherical packet in five environments. There is no imposed lattice. The packet sources its own electric field and, when enabled, a second field that attracts it.</p>
+<article>
+<header><b>Inside radius 8</b><select aria-label="Measurement"><option>Fraction inside radius 8</option><option>Mean radius</option></select></header>
+<svg viewBox="0 0 640 290" role="img" aria-label="Five wave packet histories with a movable time cursor"></svg>
+<label>Time <input aria-label="Simulation time" type="range" min="0" max="160" value="160"><output></output></label>
+<div id="stats"></div>
+<small>Recorded simulation · 161 samples per curve · Dimensionless units</small>
+</article>
+<h2>What held the packet together?</h2>
+<p>Electric repulsion sped up spreading. At equal coupling strengths the packet spread almost as freely as the uncoupled wave. A stronger attractive field kept more than half the packet inside radius 8 through the final sample. Turn off electricity and the same attraction retains even more.</p>
+<p>The attraction was deliberately added. The larger retained fraction alone cannot establish lasting confinement. Switch to mean radius to see how far the tails reach.</p>
+<h2>What this test leaves out</h2>
+<p>Spherical symmetry reduces electromagnetic dynamics to the radial electric field fixed by Gauss’s law. The extra scalar field travels as a wave. This setup excludes magnetic loops, spin and sideways breakup. It models a classical wave packet and makes no claim about electron structure or the Higgs field.</p>
+<nav><a href="tracks.csv">All runs (CSV)</a><a href="https://github.com/anttiluode/TorusAstra-site/tree/main/gaugeastra">Equations and code</a></nav>
+<script>
+const data=DATA_HERE;
+const names=['Free','Electric','Equal couplings','Extra attraction','Attraction only'],colors=['#e3edff','#ff997e','#c3a0ff','#60efcf','#ffda7a'];
+const $=s=>document.querySelector(s);
+function draw(){
+ const m=$('select').selectedIndex,i=+$('input').value,x=j=>66+3.45*j,y=v=>252-230*v/(m?40:1);
+ $('output').textContent=i/2+' / 80';
+ $('b').textContent=m?'Mean radius':'Inside radius 8';
+ let svg='<g font-size="17" fill="#adc3d6">',stats='';
+ for(let j=0;j<=4;j++){
+ const h=y(j*(m?10:.25));
+ svg+='<path stroke="#304758" d="M66 '+h+'H618"/><text x="4" y="'+(h+5)+'">'+(m?j*10:j*25+'%')+'</text><text x="'+(x(j*40)-7)+'" y="280">'+j*20+'</text>';
+ }
+ svg+='<path stroke="#b0cadb" stroke-dasharray="4 4" d="M'+x(i)+' 18V252"/>';
+ Object.values(data).forEach((a,k)=>{
+ const v=a[i][m],c=colors[k];
+ svg+='<polyline stroke="'+c+'" stroke-width="2.6" fill="none" points="'+a.map((row,j)=>x(j)+','+y(row[m])).join(' ')+'"/><circle fill="'+c+'" cx="'+x(i)+'" cy="'+y(v)+'" r="5"/>';
+ stats+='<div style="color:'+c+'">'+names[k]+'<strong>'+(m?v.toFixed(2):(100*v).toFixed(2)+'%')+'</strong></div>';
+ });
+ $('svg').innerHTML=svg+'</g>';$('#stats').innerHTML=stats;
+}
+$('input').oninput=$('select').onchange=draw;draw();
+</script></html>

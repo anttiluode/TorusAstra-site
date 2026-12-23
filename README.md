@@ -16,6 +16,12 @@ To reproduce the CSV, install NumPy and SciPy, change into actionastra and run `
 
 ## ClockGrid
 
-[Open the local ClockGrid viewer](clockgrid/index.html) · [Experiment notes](clockgrid/README.md)
+[Open the ClockGrid viewer](https://anttiluode.github.io/TorusAstra-site/clockgrid/) · [Experiment notes](clockgrid/README.md)
 
 A one-dimensional standing wave confines a kicked packet in a classical two-field toy model. The initial node pattern is imposed. The experiment compares reciprocal feedback, one-way coupling and no background.
+
+## GaugeAstra
+
+[Compare the five radial runs](https://anttiluode.github.io/TorusAstra-site/gaugeastra/) · [Equations and controls](gaugeastra/README.md)
+
+A charged wave packet disperses faster under its own electric repulsion. A second, explicitly attractive scalar field slows spreading. The viewer compares retained fraction and mean radius.
