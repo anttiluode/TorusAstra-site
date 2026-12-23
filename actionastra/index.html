@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActionAstra · TorusAstra</title>
+<style>
+body{margin:auto;max-width:860px;background:#080f17;color:#edf6ff;padding:5vw;font:17px/1.55 system-ui}a,output,b{color:#62ead3}h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.06em;margin:28px 0 0}p{color:#b6cadd;max-width:74ch}article{border:1px solid #264155;border-radius:16px;background:#0d1926;padding:3%}svg{width:100%;display:block}label,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}select{color:white;background:#193046;padding:8px;font:inherit;border-radius:6px}input{flex:1;accent-color:#62ead3;min-width:100px}output{font:16px monospace}small{color:#aac0d4}
+</style>
+<nav><a href="../">← TorusAstra</a> / 01 &nbsp; Uniform stretch</nav>
+<h1>ActionAstra</h1>
+<p>One turn around the hole fixes the winding. Does it also fix how much action the ring carries when it expands and contracts?</p>
+<article>
+<label>Field charge <select id="q"><option>900</option><option selected>1200</option><option>1500</option></select> <small>Winding +1 · Lens strength 0.1</small></label>
+<svg viewBox="0 0 620 310" role="img" aria-label="Breathing action versus imposed stretch for two grid spacings"></svg>
+<label>Stretch <input id="k" type="range" min="1" max="40" value="20"><output id="pct"></output></label>
+<p id="values" aria-live="polite">Loading measured curves…</p>
+<small>Mint line · grid 0.125 &nbsp; / &nbsp; Gold dots · grid 0.25</small>
+</article>
+<h2>What the curve means</h2>
+<p>Each point starts with a chosen stretch. We calculate the area inside one loop in scale and momentum, divided by 2π. This is the action J of uniform expansion and contraction. The phase rotation has its own action, equal to the chosen charge.</p>
+<p>The two grids give nearly overlapping curves. Action changes smoothly across these samples even with one whole phase turn. The model forces the hole and tube to scale together. At charge 1200 its small oscillations have angular rate about 1, roughly six times the 0.16 seen in the free 3D radius traces.</p>
+<p><b>The open question</b> is which movements survive after the field sheds energy. This simplified calculation has no radiation and cannot answer that or measure Planck’s constant. All quantities use simulation units.</p>
+<nav><a href="action.csv">Download 240 samples</a><a href="https://github.com/anttiluode/TorusAstra-site#actionastra">Method and code</a></nav>
+<script>
+const el=id=>document.getElementById(id);
+fetch('action.csv').then(r=>r.text()).then(s=>{
+ const rows=s.trim().split('\n').slice(1).map(l=>l.split(',').map(Number));
+ if(rows.length!==240)throw Error();
+ function draw(){
+ const series=h=>rows.filter(r=>r[0]===h&&r[1]===+el('q').value);
+ const fine=series(.125), coarse=series(.25), i=el('k').value-1, r=fine[i];
+ const X=v=>54+v*27,Y=v=>258-v*2.15;
+ let g='<g fill="#b6cadd" font-size="16"><text x="54" y="19">Action J</text><text x="275" y="307">Stretch (%)</text>';
+ for(let v=0;v<=100;v+=25)g+='<path stroke="#294153" d="M54 '+Y(v)+'h540"/><text x="12" y="'+(Y(v)+5)+'">'+v+'</text>';
+ for(let v=0;v<=20;v+=5)g+='<text text-anchor="middle" x="'+X(v)+'" y="280">'+v+'</text>';
+ g+='<polyline stroke="#62ead3" stroke-width="3" fill="none" points="'+fine.map(a=>X(a[3])+','+Y(a[8])).join(' ')+'"/>';
+ for(const a of coarse)g+='<circle fill="#ffd18c" r="2.4" cx="'+X(a[3])+'" cy="'+Y(a[8])+'"/>';
+ document.querySelector('svg').innerHTML=g+'<circle fill="#071624" stroke="white" stroke-width="3" r="7" cx="'+X(r[3])+'" cy="'+Y(r[8])+'"/></g>';
+ el('pct').value=r[3].toFixed(1)+'%';
+ el('values').textContent='Fine J = '+r[8].toFixed(4)+'  ·  Coarse J = '+coarse[i][8].toFixed(4)+'  ·  Excess energy (fine) = '+r[6].toFixed(4);
+ }
+ el('q').onchange=el('k').oninput=draw;draw();
+}).catch(()=>el('values').textContent='Could not load action.csv. Open this page through the site server.');
+</script></html>

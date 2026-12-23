@@ -1,0 +1,15 @@
+# TorusAstra
+
+[Open the interactive field viewer](https://anttiluode.github.io/TorusAstra-site/) to compare 12 recorded simulations of a complex classical field in three dimensions. Try R6 with and without self-lensing and compare the stronger kick. The panels show top and side slices.
+
+## ActionAstra
+
+[Explore the action sweep](https://anttiluode.github.io/TorusAstra-site/actionastra/) · [Data](actionastra/action.csv) · [Calculation](actionastra/run.py)
+
+Can integer phase winding force discrete breathing action? This first control keeps winding at one and self-lensing at T = 0.1. It compares three charges, 40 imposed stretches and two spatial grids. The global phase action equals charge by construction. The plotted action belongs to a separate scale coordinate.
+
+For each fixed charge Q we minimize the cylindrical field energy for profile f. We approximate motion by scaling every length by a and multiplying amplitude by a^(-3/2), preserving the integrated squared amplitude. The effective mass M is the integral of (3f/2 + r f_r + z f_z)^2 over the original volume. V(a) includes phase energy Q²/(2 integral f²), spatial gradients and the nonlinear potential. Between turning points the action J is the integral of sqrt(2M(E − V(a))) da divided by π. Boundary tails are neglected. Grid spacing is in simulation units.
+
+This smooth family of trial motions has no radiation, breakup or selection of final states. Its small-amplitude angular rate near 1 differs substantially from the 0.16 radius oscillation measured in the original 3D runs. This comparison cannot determine whether freely evolving rings select preferred actions or establish a physical Planck constant.
+
+To reproduce the CSV, install NumPy and SciPy, change into actionastra and run `python run.py`. Serve the site root with `python -m http.server` and open /actionastra/ on that server.
